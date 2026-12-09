@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UTAS GE-3 Task 2 Guided Multiple-Choice Worksheet</title>
+<style>
+:root {
+  --navy: #10243b;
+  --blue: #087eaa;
+  --sky: #e8f6fb;
+  --ink: #172334;
+  --muted: #536273;
+  --line: #b9c5d1;
+  --paper: #fff;
+  --bg: #edf2f7;
+  --green: #15803d;
+  --green-bg: #f0fdf4;
+  --green-border: #86efac;
+  --red: #b91c1c;
+  --red-bg: #fef2f2;
+  --red-border: #fca5a5;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 14px/1.45 Arial, Helvetica, sans-serif;
+}
+.toolbar {
+  max-width: 960px;
+  margin: 16px auto 12px;
+  padding: 14px 20px;
+  background: var(--navy);
+  color: white;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.toolbar h1 {
+  font-size: 16.5px;
+  margin: 0;
+  color: #7dd3fc;
+}
+.toolbar p {
+  font-size: 12px;
+  margin: 3px 0 0;
+  color: #d1dce8;
+}
+.buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.buttons button {
+  border: 0;
+  border-radius: 6px;
+  padding: 9px 15px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #0ea5d5;
+  color: white;
+  font-size: 13px;
+  transition: background 0.2s;
+}
+.buttons button:hover {
+  background: #0284c7;
+}
+.buttons button.secondary {
+  background: #dceaf2;
+  color: var(--navy);
+}
+.buttons button.secondary:hover {
+  background: #c3dbe7;
+}
+.sheet {
+  max-width: 960px;
+  margin: 0 auto 30px;
+  background: var(--paper);
+  padding: 26px 34px 22px;
+  box-shadow: 0 8px 24px rgba(21, 42, 61, 0.12);
+  border-radius: 6px;
+}
+.header {
+  text-align: center;
+  border-bottom: 3px double var(--navy);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+.header h2 {
+  font-size: 16px;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+}
+.header h3 {
+  font-size: 13px;
+  margin: 3px 0;
+  color: #35485c;
+}
+.title {
+  font-size: 19px;
+  font-weight: 900;
+  margin: 5px 0 2px;
+  color: var(--navy);
+}
+.subtitle {
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.student-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  border: 1px solid var(--ink);
+  padding: 7px 12px;
+  margin: 10px 0 12px;
+  font-weight: 700;
+  font-size: 12.5px;
+  background: #f8fafc;
+  flex-wrap: wrap;
+}
+.student-field {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+.student-field input {
+  border: 0;
+  border-bottom: 1.5px solid #263445;
+  background: transparent;
+  font: inherit;
+  padding: 1px 4px;
+}
+.prompt-box {
+  background: #f0f7fb;
+  border: 1.5px solid var(--navy);
+  border-left: 5px solid var(--blue);
+  padding: 10px 14px;
+  border-radius: 4px;
+  margin-bottom: 14px;
+  font-size: 13.5px;
+}
+.prompt-box strong {
+  color: var(--navy);
+}
+.status-banner {
+  display: none;
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.status-banner.error {
+  display: block;
+  background: var(--red-bg);
+  border: 1.5px solid var(--red-border);
+  color: var(--red);
+}
+.status-banner.success {
+  display: block;
+  background: #eff6ff;
+  border: 2px solid #3b82f6;
+  color: var(--navy);
+}
+.section {
+  margin-top: 18px;
+}
+.section-title {
+  background: var(--navy);
+  color: #fff;
+  padding: 7px 12px;
+  border-radius: 4px;
+  font-weight: 800;
+  font-size: 13.5px;
+  letter-spacing: .3px;
+}
+.question-card {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin-top: 10px;
+  background: #ffffff;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.question-card.unanswered-highlight {
+  border: 2px solid #ef4444;
+  background: #fff5f5;
+}
+.question-card.graded-correct {
+  border: 1.5px solid var(--green-border);
+  background: var(--green-bg);
+}
+.question-card.graded-wrong {
+  border: 1.5px solid var(--red-border);
+  background: var(--red-bg);
+}
+.q-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.q-text {
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+.q-badge {
+  display: inline-block;
+  background: var(--sky);
+  color: #075276;
+  border: 1px solid #a8d9e9;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 800;
+  margin-right: 4px;
+}
+.result-pill {
+  display: none;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.graded-correct .result-pill {
+  display: inline-block;
+  background: #dcfce7;
+  color: var(--green);
+  border: 1px solid var(--green-border);
+}
+.graded-wrong .result-pill {
+  display: inline-block;
+  background: #fee2e2;
+  color: var(--red);
+  border: 1px solid var(--red-border);
+}
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.option-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 5px;
+  cursor: pointer;
+  background: #f8fafc;
+  font-size: 13px;
+  transition: background 0.15s;
+}
+.option-item:hover {
+  background: #f1f5f9;
+}
+.option-item input[type="radio"] {
+  margin-top: 3px;
+  cursor: pointer;
+}
+.option-item.opt-right {
+  background: #dcfce7 !important;
+  border-color: #22c55e !important;
+  color: #14532d;
+  font-weight: 700;
+}
+.option-item.opt-wrong {
+  background: #fee2e2 !important;
+  border-color: #ef4444 !important;
+  color: #7f1d1d;
+  text-decoration: line-through;
+}
+.submit-bar {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 2px solid var(--navy);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.progress-text {
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--navy);
+}
+.submit-btn {
+  background: var(--navy);
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  padding: 11px 22px;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+}
+.submit-btn:hover {
+  background: #1e3a5f;
+}
+.page-footer {
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+  padding-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+@media print {
+  body {
+    background: #fff;
+  }
+  .toolbar, .submit-bar {
+    display: none !important;
+  }
+  .sheet {
+    box-shadow: none;
+    padding: 0;
+    max-width: none;
+  }
+  .question-card {
+    break-inside: avoid;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div>
+    <h1>UTAS GE-3 · Task 2 Guided Multiple-Choice Worksheet</h1>
+    <p>Method 3: Analytical / Balanced Approach · Complete all 19 questions to view your score &amp; feedback</p>
+  </div>
+  <div class="buttons">
+    <button type="button" class="secondary" onclick="resetQuiz()">Reset Worksheet</button>
+    <button type="button" onclick="window.print()">Print / Save PDF</button>
+  </div>
+</div>
+
+<main class="sheet">
+  <header class="header">
+    <h2>University of Technology and Applied Sciences</h2>
+    <h3>General Foundation Programme (GE-3 / CEFR A2–B1)</h3>
+    <div class="title">GE-3 TASK 2 GUIDED MULTIPLE-CHOICE WORKSHEET</div>
+    <div class="subtitle">Writing Strategy: Method 3 (Analytical / Balanced Approach) · Reference: Muhammad Shahzad lecturer UTAS Ibra _semester 2026-2027</div>
+  </header>
+
+  <div class="student-bar">
+    <div class="student-field" style="flex: 2; min-width: 220px;">
+      <span>Name:</span>
+      <input type="text" style="width: 100%;" aria-label="Student Name">
+    </div>
+    <div class="student-field" style="flex: 1; min-width: 140px;">
+      <span>ID:</span>
+      <input type="text" style="width: 100%;" aria-label="Student ID">
+    </div>
+    <div class="student-field" style="flex: 1; min-width: 120px;">
+      <span>Group:</span>
+      <input type="text" style="width: 100%;" aria-label="Student Group">
+    </div>
+  </div>
+
+  <div class="prompt-box">
+    <strong>Essay Topic:</strong> "Modern technology and smart devices make daily life simpler rather than more complicated. <em>To what extent do you agree or disagree?</em>"<br>
+    <span style="font-size: 12.5px; color: #334155;"><strong>Strategy Note:</strong> Exploring both sides in Body 1 &amp; Body 2 before declaring a decisive final stance in the Conclusion. Answer all 19 questions below, then click <strong>Submit &amp; Check Score</strong>.</span>
+  </div>
+
+  <!-- Validation / Score Banner -->
+  <div id="statusBanner" class="status-banner" role="status"></div>
+
+  <!-- Questions Container -->
+  <div id="quizContainer"></div>
+
+  <div class="submit-bar">
+    <div class="progress-text" id="progressText">Answered: 0 / 19 questions</div>
+    <div style="display: flex; gap: 10px;">
+      <button type="button" class="secondary" style="border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 16px; font-weight: 700; cursor: pointer; background: #f1f5f9;" onclick="resetQuiz()">Reset</button>
+      <button type="button" class="submit-btn" onclick="submitQuiz()">Submit &amp; Check Score</button>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <span>Reference: Muhammad Shahzad lecturer UTAS Ibra _semester 2026-2027</span>
+    <span>Total Marks: 19</span>
+  </footer>
+</main>
+
+<script>
+const quizSections = [
+  {
+    title: "PART 1: INTRODUCTION PARAGRAPH",
+    questions: [
+      {
+        num: 1,
+        tag: "General Statement / Hook",
+        text: "Which sentence is the best general opening statement to introduce the broad topic of technology?",
+        options: {
+          A: "I like my mobile phone very much because I play video games every day.",
+          B: "In the modern era, technology and smart devices have become an essential part of daily human life.",
+          C: "Smart devices are very expensive in shops today.",
+          D: "Technology is bad for young children."
+        },
+        answer: "B"
+      },
+      {
+        num: 2,
+        tag: "Paraphrasing the Prompt",
+        text: "According to academic writing guidelines, which sentence correctly paraphrases the exam question using formal passive structures?",
+        options: {
+          A: "Some people believe that technology makes life easy, but I think it is false.",
+          B: "It is argued that digital devices and modern technology make day-to-day activities easier rather than more complex.",
+          C: "Modern technology and smart devices make daily life simpler rather than more complicated.",
+          D: "Technology is very complicated for many older people."
+        },
+        answer: "B"
+      },
+      {
+        num: 3,
+        tag: "Method 3 Thesis Statement",
+        text: "Which thesis statement correctly follows Method 3 (analyzing both sides before giving your final stance in the conclusion)?",
+        options: {
+          A: "I 100% agree with this statement and I will only write about why technology is good.",
+          B: "This essay will analyze both sides of the argument, and I will state my position in the conclusion.",
+          C: "In my opinion, technology is very terrible for everyone.",
+          D: "I do not know if I agree or disagree with this prompt."
+        },
+        answer: "B"
+      }
+    ]
+  },
+  {
+    title: "PART 2: BODY PARAGRAPH 1 (Side A: Arguments FOR Technology Making Life Simpler)",
+    questions: [
+      {
+        num: 4,
+        tag: "Paragraph Purpose",
+        text: "What is the main purpose of Body Paragraph 1 when using Method 3?",
+        options: {
+          A: "To explain why technology makes life more complicated.",
+          B: "To list the history of smartphones over the last 20 years.",
+          C: "To discuss the arguments and reasons supporting the view that technology simplifies daily life.",
+          D: "To write the final conclusion of the essay."
+        },
+        answer: "C"
+      },
+      {
+        num: 5,
+        tag: "Topic Sentence",
+        text: "Which sentence is the best formal Topic Sentence to open Body Paragraph 1?",
+        options: {
+          A: "There are strong reasons in favor of the idea that technology makes daily life simpler.",
+          B: "Firstly, I love technology very much.",
+          C: "Tech companies make a lot of money every year.",
+          D: "On the other hand, technology has many bad points."
+        },
+        answer: "A"
+      },
+      {
+        num: 6,
+        tag: "Reason 1",
+        text: "What is a clear first reason why technology simplifies daily routines?",
+        options: {
+          A: "Smart devices save significant time by automating daily household chores and routine work.",
+          B: "Smartphones are sold in big shopping malls.",
+          C: "Computer games run very fast on modern computers.",
+          D: "Electricity is needed to charge all electronic devices."
+        },
+        answer: "A"
+      },
+      {
+        num: 7,
+        tag: "Explanation for Reason 1",
+        text: "Which sentence best explains Reason 1?",
+        options: {
+          A: "Automated home appliances complete difficult tasks quickly, allowing people to focus on rest and family time.",
+          B: "People spend a lot of money buying expensive appliances.",
+          C: "Vacuum cleaners are usually red or black.",
+          D: "Families do not talk to each other at dinner."
+        },
+        answer: "A"
+      },
+      {
+        num: 8,
+        tag: "Example for Reason 1",
+        text: "Which sentence provides a specific, relevant example for Reason 1?",
+        options: {
+          A: "For example, robotic vacuum cleaners and smart washing machines clean homes automatically without manual effort.",
+          B: "For example, my brother bought a new iPhone yesterday.",
+          C: "For example, cars drive on roads every day.",
+          D: "For example, shopping online is very fun."
+        },
+        answer: "A"
+      },
+      {
+        num: 9,
+        tag: "Reason 2",
+        text: "What is a strong second reason to support Body Paragraph 1?",
+        options: {
+          A: "Furthermore, modern devices provide instant communication and navigation wherever people go.",
+          B: "In addition, playing mobile games makes people happy.",
+          C: "Secondly, phone chargers are very easy to lose.",
+          D: "Moreover, television news is very loud."
+        },
+        answer: "A"
+      },
+      {
+        num: 10,
+        tag: "Explanation for Reason 2",
+        text: "Which sentence best explains Reason 2?",
+        options: {
+          A: "People can now locate unfamiliar places easily and communicate with family across the world in seconds.",
+          B: "People look at their phones during dinner.",
+          C: "Satellites travel around the Earth in space.",
+          D: "International calls used to be expensive in the past."
+        },
+        answer: "A"
+      },
+      {
+        num: 11,
+        tag: "Example for Reason 2",
+        text: "Which sentence provides a clear example for Reason 2?",
+        options: {
+          A: "For instance, navigation applications like Google Maps help drivers find fast routes and avoid traffic jams.",
+          B: "For instance, my phone battery died yesterday.",
+          C: "For instance, paper maps are very large and difficult to fold.",
+          D: "For instance, people like taking photos on holiday."
+        },
+        answer: "A"
+      }
+    ]
+  },
+  {
+    title: "PART 3: BODY PARAGRAPH 2 (Side B: Arguments AGAINST / Technology Making Life Complicated)",
+    questions: [
+      {
+        num: 12,
+        tag: "Paragraph Purpose",
+        text: "What is the main purpose of Body Paragraph 2 in Method 3?",
+        options: {
+          A: "To repeat the points from Body Paragraph 1.",
+          B: "To discuss opposing arguments showing how smart devices can make life more complicated.",
+          C: "To write a list of famous technology brands.",
+          D: "To ask the examiner a personal question."
+        },
+        answer: "B"
+      },
+      {
+        num: 13,
+        tag: "Topic Sentence",
+        text: "Which formal transition and Topic Sentence should begin Body Paragraph 2?",
+        options: {
+          A: "On the other hand, there are arguments that smart technology creates new complications in life.",
+          B: "Body paragraph two is about bad things.",
+          C: "In contrast, I hate technology.",
+          D: "Next, technology is very good for students."
+        },
+        answer: "A"
+      },
+      {
+        num: 14,
+        tag: "Reason 1 & Explanation",
+        text: "Which option best presents a complete argument regarding mental stress and digital distraction?",
+        options: {
+          A: "Firstly, constant notifications cause mental stress, as people feel forced to check their phones continuously throughout the day.",
+          B: "First, phone screens are too bright at night.",
+          C: "One problem is that mobile phones break when dropped.",
+          D: "People buy too many electronic devices."
+        },
+        answer: "A"
+      },
+      {
+        num: 15,
+        tag: "Reason 2 & Explanation",
+        text: "Which option best presents a second argument regarding technical glitches and security?",
+        options: {
+          A: "Additionally, complex software updates and cybersecurity threats can confuse users and put personal data at risk.",
+          B: "Also, Wi-Fi passwords are hard to remember.",
+          C: "Furthermore, laptop computers are heavy to carry.",
+          D: "Tech support offices are located in big cities."
+        },
+        answer: "A"
+      },
+      {
+        num: 16,
+        tag: "Reason 3 / Supporting Detail",
+        text: "Which option best describes how technology complicates life for older generations?",
+        options: {
+          A: "Finally, rapid technological changes make it difficult for older people to adapt to digital banking and online services.",
+          B: "Elderly people do not like modern smartphones.",
+          C: "Banks close early on weekends in most cities.",
+          D: "Young people teach their grandparents how to use apps."
+        },
+        answer: "A"
+      }
+    ]
+  },
+  {
+    title: "PART 4: CONCLUSION PARAGRAPH",
+    questions: [
+      {
+        num: 17,
+        tag: "Linking Phrase",
+        text: "Which signal word/phrase is best to start the formal conclusion paragraph?",
+        options: {
+          A: "In a nutshell,",
+          B: "In conclusion,",
+          C: "To finish my essay,",
+          D: "By the way,"
+        },
+        answer: "B"
+      },
+      {
+        num: 18,
+        tag: "Summary Statement",
+        text: "Which sentence best summarizes both sides of the essay neutrally?",
+        options: {
+          A: "In conclusion, while smart technology saves time and improves communication, it can also cause digital stress and technical complexity.",
+          B: "Technology is 100% perfect and has no problems at all.",
+          C: "Technology is completely useless and should be banned everywhere.",
+          D: "In conclusion, I wrote four paragraphs in this essay."
+        },
+        answer: "A"
+      },
+      {
+        num: 19,
+        tag: "Final Decisive Stance",
+        text: "According to Method 3, how should you state your final position in the conclusion?",
+        options: {
+          A: "Ultimately, I hold the position that technology makes daily life simpler overall, provided people manage their digital habits wisely.",
+          B: "I cannot decide which side of the argument is better.",
+          C: "The reader can choose whichever side they prefer.",
+          D: "Technology will replace human workers in the future."
+        },
+        answer: "A"
+      }
+    ]
+  }
+];
+
+let isSubmitted = false;
+
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  container.innerHTML = '';
+
+  quizSections.forEach(sec => {
+    const secEl = document.createElement('section');
+    secEl.className = 'section';
+
+    const titleEl = document.createElement('div');
+    titleEl.className = 'section-title';
+    titleEl.textContent = sec.title;
+    secEl.appendChild(titleEl);
+
+    sec.questions.forEach(q => {
+      const card = document.createElement('div');
+      card.className = 'question-card';
+      card.id = `card-q${q.num}`;
+
+      const header = document.createElement('div');
+      header.className = 'q-header';
+      header.innerHTML = `
+        <div class="q-text">Q${q.num}. <span class="q-badge">${q.tag}</span> ${q.text}</div>
+        <span class="result-pill" id="pill-q${q.num}"></span>
+      `;
+      card.appendChild(header);
+
+      const optsList = document.createElement('div');
+      optsList.className = 'options-list';
+
+      Object.entries(q.options).forEach(([letter, text]) => {
+        const label = document.createElement('label');
+        label.className = 'option-item';
+        label.id = `opt-q${q.num}-${letter}`;
+
+        const radio = document.createElement('input');
+        radio.type = 'radio';
+        radio.name = `q${q.num}`;
+        radio.value = letter;
+        radio.addEventListener('change', () => {
+          card.classList.remove('unanswered-highlight');
+          updateProgress();
+        });
+
+        const span = document.createElement('span');
+        span.innerHTML = `<strong>${letter})</strong> ${text}`;
+
+        label.appendChild(radio);
+        label.appendChild(span);
+        optsList.appendChild(label);
+      });
+
+      card.appendChild(optsList);
+      secEl.appendChild(card);
+    });
+
+    container.appendChild(secEl);
+  });
+}
+
+function updateProgress() {
+  let answeredCount = 0;
+  for (let i = 1; i <= 19; i++) {
+    if (document.querySelector(`input[name="q${i}"]:checked`)) {
+      answeredCount++;
+    }
+  }
+  document.getElementById('progressText').textContent = `Answered: ${answeredCount} / 19 questions`;
+}
+
+function submitQuiz() {
+  const unanswered = [];
+  for (let i = 1; i <= 19; i++) {
+    const selected = document.querySelector(`input[name="q${i}"]:checked`);
+    const card = document.getElementById(`card-q${i}`);
+    if (!selected) {
+      unanswered.push(i);
+      card.classList.add('unanswered-highlight');
+    } else {
+      card.classList.remove('unanswered-highlight');
+    }
+  }
+
+  const banner = document.getElementById('statusBanner');
+
+  // Do NOT reveal answers until ALL 19 questions are completed
+  if (unanswered.length > 0) {
+    banner.className = 'status-banner error';
+    banner.innerHTML = `Please complete all 19 questions before submitting! You still have <strong>${unanswered.length}</strong> unanswered question(s): <strong>Q${unanswered.join(', Q')}</strong>.`;
+    banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+
+  // All questions completed -> calculate score & show right/wrong answers
+  isSubmitted = true;
+  let score = 0;
+
+  quizSections.forEach(sec => {
+    sec.questions.forEach(q => {
+      const selected = document.querySelector(`input[name="q${q.num}"]:checked`).value;
+      const card = document.getElementById(`card-q${q.num}`);
+      const pill = document.getElementById(`pill-q${q.num}`);
+
+      // Disable radios after submission
+      document.querySelectorAll(`input[name="q${q.num}"]`).forEach(r => r.disabled = true);
+
+      // Clear prior option highlights
+      ['A', 'B', 'C', 'D'].forEach(letKey => {
+        const optEl = document.getElementById(`opt-q${q.num}-${letKey}`);
+        if (optEl) optEl.classList.remove('opt-right', 'opt-wrong');
+      });
+
+      const correctOptEl = document.getElementById(`opt-q${q.num}-${q.answer}`);
+      correctOptEl.classList.add('opt-right');
+
+      if (selected === q.answer) {
+        score++;
+        card.classList.remove('graded-wrong');
+        card.classList.add('graded-correct');
+        pill.textContent = '✓ Correct';
+      } else {
+        card.classList.remove('graded-correct');
+        card.classList.add('graded-wrong');
+        pill.textContent = `✗ Wrong (Correct: ${q.answer})`;
+        const wrongOptEl = document.getElementById(`opt-q${q.num}-${selected}`);
+        if (wrongOptEl) wrongOptEl.classList.add('opt-wrong');
+      }
+    });
+  });
+
+  const percentage = Math.round((score / 19) * 100);
+  banner.className = 'status-banner success';
+  banner.innerHTML = `
+    <div style="font-size: 16px; margin-bottom: 4px;">
+      Worksheet Submitted! Total Score: <span style="color: #087eaa; font-size: 18px;">${score} / 19 (${percentage}%)</span>
+    </div>
+    <div style="font-size: 13px; font-weight: 600; color: #334155;">
+      Review your results below: <span style="color: #15803d;">Green</span> shows the correct answer, and <span style="color: #b91c1c;">Red</span> highlights any incorrect selections.
+    </div>
+  `;
+  banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function resetQuiz() {
+  isSubmitted = false;
+  const banner = document.getElementById('statusBanner');
+  banner.className = 'status-banner';
+  banner.innerHTML = '';
+  renderQuiz();
+  updateProgress();
+}
+
+// Initialize on load
+renderQuiz();
+</script>
+</body>
+</html>
